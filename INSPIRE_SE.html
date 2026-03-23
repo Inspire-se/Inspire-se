@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inspire-se — Guia Supremo de IA para Divulgar a Palavra de Deus</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --dourado: #C8920A;
+    --dourado-claro: #FFF8E0;
+    --dourado-brilho: #F0B429;
+    --azul: #1A5FA0;
+    --azul-claro: #E8F0FF;
+    --roxo: #6B1FA0;
+    --roxo-claro: #F3E8FF;
+    --verde: #1D7A50;
+    --verde-claro: #E8F5EE;
+    --vermelho: #C0230C;
+    --vermelho-claro: #FFF0EE;
+    --escuro: #160A1E;
+    --escuro-medio: #2A1530;
+    --escuro-card: #1E0F28;
+    --cinza-fundo: #F7F5F0;
+    --cinza-borda: #E8E4DC;
+    --cinza-texto: #7A7060;
+    --cinza-escuro: #2A2218;
+    --branco: #FFFFFF;
+    --laranja: #D4541A;
+    --laranja-claro: #FFF0E8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--escuro);
+    color: var(--cinza-escuro);
+    min-height: 100vh;
+  }
+
+  /* ======================== CAPA ======================== */
+  .capa {
+    background: var(--escuro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .capa::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,146,10,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .capa::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(107,31,160,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .capa-cruz {
+    position: absolute;
+    top: 40px; right: 60px;
+    font-size: 80px; opacity: 0.06;
+    pointer-events: none;
+  }
+
+  /* LOGO */
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .logo-simbolo {
+    width: 58px; height: 58px;
+    background: linear-gradient(135deg, #D4541A 0%, #C8920A 50%, #6B1FA0 100%);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 4px 20px rgba(200,146,10,0.35);
+  }
+
+  .logo-nome {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px; font-weight: 800;
+    color: white;
+    text-align: left;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .logo-nome em {
+    font-style: italic;
+    color: var(--dourado-brilho);
+  }
+
+  .logo-nome span { display: none; }
+
+  .badge-guia {
+    background: rgba(200,146,10,0.15);
+    border: 1px solid rgba(200,146,10,0.35);
+    color: var(--dourado-brilho);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 999px;
+    margin-bottom: 28px;
+  }
+
+  .capa h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(30px, 5vw, 54px);
+    font-weight: 800;
+    color: white;
+    line-height: 1.1;
+    max-width: 740px;
+    margin-bottom: 20px;
+  }
+
+  .capa h1 em {
+    font-style: normal;
+    color: var(--dourado-brilho);
+  }
+
+  .capa > p {
+    font-size: 17px; font-weight: 300;
+    color: rgba(255,255,255,0.58);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .stats-capa {
+    display: flex; gap: 44px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 56px;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px; font-weight: 800;
+    color: var(--dourado-brilho);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px; color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-top: 5px;
+  }
+
+  .btn-comecar {
+    background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-brilho) 100%);
+    color: #160A1E;
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    padding: 16px 40px; border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 24px rgba(200,146,10,0.35);
+  }
+
+  .btn-comecar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(200,146,10,0.5);
+  }
+
+  .versículo-capa {
+    margin-top: 48px;
+    color: rgba(255,255,255,0.3);
+    font-size: 13px; font-style: italic;
+    max-width: 420px;
+    line-height: 1.6;
+  }
+
+  /* ======================== CONTEÚDO ======================== */
+  .conteudo {
+    background: var(--cinza-fundo);
+    display: none;
+  }
+
+  .conteudo.ativo { display: block; }
+
+  /* HEADER FIXO */
+  .header-sticky {
+    background: white;
+    border-bottom: 1px solid var(--cinza-borda);
+    padding: 0 40px;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; gap: 20px;
+    height: 60px;
+  }
+
+  .header-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--escuro);
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+  }
+
+  .header-logo-dot {
+    width: 8px; height: 8px;
+    background: var(--dourado); border-radius: 50%;
+  }
+
+  .nav-etapas {
+    display: flex; gap: 4px; overflow-x: auto; flex: 1;
+    scrollbar-width: none;
+  }
+
+  .nav-etapas::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    padding: 6px 13px; border-radius: 6px; border: none;
+    background: transparent; font-size: 11px; font-weight: 500;
+    color: var(--cinza-texto); cursor: pointer; white-space: nowrap;
+    transition: all 0.15s;
+  }
+
+  .nav-btn:hover { background: var(--cinza-fundo); color: var(--cinza-escuro); }
+  .nav-btn.ativo { background: var(--dourado-claro); color: var(--dourado); }
+
+  /* INTRO */
+  .intro-section {
+    background: var(--escuro);
+    padding: 64px 40px;
+    text-align: center;
+  }
+
+  .intro-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 34px; font-weight: 800;
+    color: white; margin-bottom: 14px;
+  }
+
+  .intro-section p {
+    color: rgba(255,255,255,0.55);
+    font-size: 16px; max-width: 580px; margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .prompt0-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 3px solid var(--dourado);
+    border-radius: 12px;
+    padding: 28px 32px;
+    max-width: 820px; margin: 0 auto;
+    text-align: left;
+  }
+
+  .prompt0-label {
+    font-size: 11px; font-weight: 600;
+    color: var(--dourado-brilho); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .prompt0-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px; font-weight: 700;
+    color: white; margin-bottom: 12px;
+  }
+
+  .prompt0-box p {
+    color: rgba(255,255,255,0.6);
+    font-size: 14px; line-height: 1.6; margin: 0 0 14px;
+  }
+
+  .prompt-codigo {
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.65;
+    white-space: pre-wrap;
+    position: relative;
+  }
+
+  .btn-copiar {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(200,146,10,0.2); border: 1px solid rgba(200,146,10,0.4);
+    color: var(--dourado-brilho); font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 5px; cursor: pointer;
+    transition: all 0.15s; font-family: 'Inter', sans-serif;
+  }
+
+  .btn-copiar:hover { background: rgba(200,146,10,0.38); }
+
+  /* ETAPAS CONTAINER */
+  .etapas-container {
+    padding: 48px 40px;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .etapas-titulo {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 600;
+    color: var(--cinza-texto);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 24px;
+  }
+
+  .etapa-card {
+    background: white;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .etapa-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+
+  .etapa-header {
+    display: flex; align-items: center; gap: 20px;
+    padding: 24px 28px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .etapa-numero {
+    width: 50px; height: 50px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 19px; font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .etapa-info { flex: 1; }
+
+  .etapa-nome {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 700;
+    color: var(--cinza-escuro);
+    margin-bottom: 4px;
+  }
+
+  .etapa-desc {
+    font-size: 13px; color: var(--cinza-texto);
+    line-height: 1.4;
+  }
+
+  .etapa-tags {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;
+  }
+
+  .tag {
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 999px;
+    background: var(--cinza-fundo); color: var(--cinza-texto);
+  }
+
+  .etapa-toggle {
+    font-size: 18px; color: var(--cinza-texto);
+    transition: transform 0.25s;
+  }
+
+  .etapa-toggle.aberto { transform: rotate(180deg); }
+
+  .etapa-corpo {
+    display: none;
+    border-top: 1px solid var(--cinza-borda);
+    padding: 28px;
+  }
+
+  .etapa-corpo.aberto { display: block; }
+
+  /* SEÇÕES DE PROMPTS */
+  .secao-prompts { margin-bottom: 28px; }
+
+  .secao-titulo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 600; color: var(--cinza-texto);
+    text-transform: uppercase; letter-spacing: 0.09em;
+    margin-bottom: 14px;
+  }
+
+  .secao-titulo::after {
+    content: ''; flex: 1;
+    height: 1px; background: var(--cinza-borda);
+  }
+
+  .secao-icone {
+    width: 20px; height: 20px; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; flex-shrink: 0;
+  }
+
+  /* CARDS DE PROMPT */
+  .prompt-card {
+    background: var(--cinza-fundo);
+    border: 1px solid var(--cinza-borda);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .prompt-card-header {
+    padding: 15px 20px;
+    display: flex; align-items: flex-start; gap: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .prompt-card-header:hover { background: #F0EDE6; }
+
+  .prompt-card-icone {
+    font-size: 18px; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .prompt-card-titulo {
+    font-size: 14px; font-weight: 600;
+    color: var(--cinza-escuro); margin-bottom: 3px;
+  }
+
+  .prompt-card-subtitulo {
+    font-size: 12px; color: var(--cinza-texto);
+  }
+
+  .prompt-card-badge {
+    font-size: 10px; font-weight: 600;
+    padding: 2px 9px; border-radius: 999px;
+    margin-left: auto; flex-shrink: 0;
+    align-self: center;
+  }
+
+  .badge-essencial { background: var(--dourado-claro); color: var(--dourado); }
+  .badge-evangelismo { background: #E8F0FF; color: var(--azul); }
+  .badge-pregador { background: var(--roxo-claro); color: var(--roxo); }
+  .badge-avancado { background: var(--verde-claro); color: var(--verde); }
+  .badge-imagem { background: #FFF0EE; color: var(--laranja); }
+  .badge-carrossel { background: #F3E8FF; color: var(--roxo); }
+  .badge-viral { background: #E8F5EE; color: var(--verde); }
+
+  .prompt-card-corpo {
+    display: none;
+    border-top: 1px solid var(--cinza-borda);
+  }
+
+  .prompt-card-corpo.aberto { display: block; }
+
+  .prompt-texto-area { padding: 16px 20px; }
+
+  .prompt-descricao {
+    font-size: 13px; color: var(--cinza-texto);
+    line-height: 1.5; margin-bottom: 12px;
+  }
+
+  .prompt-bloco {
+    background: white;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px; line-height: 1.75;
+    color: var(--cinza-escuro);
+    white-space: pre-wrap;
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .prompt-bloco .btn-copiar {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--cinza-fundo); border: 1px solid var(--cinza-borda);
+    color: var(--cinza-texto); font-size: 11px;
+    padding: 3px 8px; border-radius: 4px;
+    cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 500;
+  }
+
+  .prompt-bloco .btn-copiar:hover {
+    background: var(--dourado-claro);
+    color: var(--dourado);
+    border-color: rgba(200,146,10,0.35);
+  }
+
+  .prompt-dica {
+    background: var(--dourado-claro);
+    border: 1px solid rgba(200,146,10,0.22);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 12px; color: #7A5800;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  .prompt-versiculo {
+    background: var(--azul-claro);
+    border: 1px solid rgba(26,95,160,0.2);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 12px; color: #0A3A70;
+    margin-top: 10px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* CHECKLIST */
+  .checklist-area {
+    background: var(--verde-claro);
+    border: 1px solid rgba(29,122,80,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 8px;
+  }
+
+  .checklist-titulo {
+    font-size: 13px; font-weight: 600; color: var(--verde);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+
+  .checklist-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; color: #1A5A3A;
+    margin-bottom: 6px; line-height: 1.4;
+  }
+
+  .check-box {
+    width: 16px; height: 16px; border: 1.5px solid var(--verde);
+    border-radius: 4px; flex-shrink: 0; margin-top: 1px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: white;
+    transition: all 0.15s;
+  }
+
+  .check-box.marcado { background: var(--verde); border-color: var(--verde); }
+
+  /* RODAPÉ */
+  .rodape {
+    background: var(--escuro);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 36px 40px;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .rodape strong { color: var(--dourado-brilho); }
+
+  .rodape-versículo {
+    color: rgba(255,255,255,0.25);
+    font-style: italic; font-size: 12px;
+    margin-top: 8px;
+  }
+
+  /* PAINEL FLUTUANTE */
+  .painel-prompt {
+    position: fixed; bottom: 24px; right: 24px;
+    background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-brilho) 100%);
+    color: #160A1E;
+    border-radius: 12px; padding: 12px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer; z-index: 200;
+    box-shadow: 0 4px 20px rgba(200,146,10,0.4);
+    transition: all 0.2s;
+    display: none;
+  }
+
+  .painel-prompt.visivel { display: block; }
+  .painel-prompt:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,146,10,0.5); }
+
+  /* SEÇÃO VERSO BÍBLICO DESTAQUE */
+  .verse-highlight {
+    background: linear-gradient(135deg, var(--escuro-medio) 0%, var(--escuro-card) 100%);
+    border: 1px solid rgba(200,146,10,0.2);
+    border-left: 4px solid var(--dourado);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 12px 0;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px; line-height: 1.7;
+  }
+
+  .verse-ref {
+    display: block; margin-top: 8px;
+    font-style: normal; font-size: 12px;
+    color: var(--dourado-brilho); font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .etapas-container { padding: 28px 16px; }
+    .header-sticky { padding: 0 16px; }
+    .intro-section { padding: 40px 20px; }
+    .capa { padding: 48px 24px; }
+    .stats-capa { gap: 24px; }
+    .etapa-header { padding: 18px 20px; gap: 14px; }
+    .etapa-corpo { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== CAPA ==================== -->
+<div class="capa" id="capa">
+  <div class="capa-cruz">✝</div>
+
+  <div class="logo-area">
+    <div class="logo-simbolo">✨</div>
+    <div class="logo-nome">
+      <em>Inspire-se</em>
+
+    </div>
+  </div>
+
+  <div class="badge-guia">✦ Guia Completo de Inteligência Artificial ✦</div>
+
+  <h1>Utilizando IA para Levar a <em>Palavra de Deus</em> a Muito Mais Pessoas</h1>
+  <p>Prompts profissionais e prontos para criar conteúdo bíblico de alta qualidade — imagens, estudos, pregações, carrosséis e muito mais. Tudo para alcançar mais almas.</p>
+
+  <div class="stats-capa">
+    <div class="stat-item">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Módulos completos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Prompts prontos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Prático</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Alcance espiritual</div>
+    </div>
+  </div>
+
+  <button class="btn-comecar" onclick="abrirGuia()">✝ Acessar o Guia Completo →</button>
+
+  <p class="versículo-capa">"Ide por todo o mundo e pregai o evangelho a toda criatura." — Marcos 16:15</p>
+</div>
+
+<!-- ==================== CONTEÚDO ==================== -->
+<div class="conteudo" id="conteudo">
+
+  <!-- HEADER STICKY -->
+  <div class="header-sticky">
+    <div class="header-logo">
+      <div class="header-logo-dot"></div>
+      Inspire-se
+    </div>
+    <nav class="nav-etapas">
+      <button class="nav-btn ativo" onclick="irParaEtapa(0)">Início</button>
+      <button class="nav-btn" onclick="irParaEtapa(1)">📊 Temas em Alta</button>
+      <button class="nav-btn" onclick="irParaEtapa(2)">🖼️ Imagens</button>
+      <button class="nav-btn" onclick="irParaEtapa(3)">📱 Carrossel</button>
+      <button class="nav-btn" onclick="irParaEtapa(4)">📖 Resumos Bíblicos</button>
+      <button class="nav-btn" onclick="irParaEtapa(5)">🔍 Estudos Bíblicos</button>
+      <button class="nav-btn" onclick="irParaEtapa(6)">🎤 Pregações</button>
+      <button class="nav-btn" onclick="irParaEtapa(7)">📣 Legenda & Copy</button>
+      <button class="nav-btn" onclick="irParaEtapa(8)">🗓️ Planejamento</button>
+    </nav>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-section" id="etapa-0">
+    <h2>Como usar este guia</h2>
+    <p>Cada módulo contém prompts prontos para copiar e colar no ChatGPT, Claude, Gemini ou qualquer IA de sua preferência. Personalize os campos entre [colchetes] com os dados do seu ministério.</p>
+
+    <div class="prompt0-box">
+      <div class="prompt0-label">⚡ Prompt de configuração inicial — Use este primeiro!</div>
+      <h3>Configure a IA como seu assistente ministerial</h3>
+      <p>Antes de usar qualquer prompt deste guia, configure a IA com este prompt mestre. Cole uma única vez no início de cada conversa para obter os melhores resultados.</p>
+      <div class="prompt-codigo">Você é um especialista em comunicação cristã e evangelismo digital, com profundo conhecimento da Bíblia Sagrada (versão [NVI / ARA / ACF — escolha a sua]). Você entende de criação de conteúdo para redes sociais, especialmente Instagram, e sabe como comunicar mensagens bíblicas de forma moderna, impactante e acessível.
+
+Meu ministério/página se chama: [Inspire-se / nome do seu ministério]
+Meu público principal: [jovens cristãos / famílias / pessoas em busca de fé / etc.]
+Tom que desejo: [inspirador e encorajador / profundo e reflexivo / acolhedor e gentil]
+Versão bíblica preferida: [NVI]
+
+A partir de agora, todas as suas respostas devem seguir esses parâmetros. Confirme que entendeu.
+        <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+      <p style="margin-top:14px; font-size:13px; color:rgba(255,255,255,0.4);">💡 Dica: Salve este prompt nos favoritos para usar sempre que iniciar uma nova conversa com a IA.</p>
+    </div>
+  </div>
+
+  <!-- ETAPAS -->
+  <div class="etapas-container">
+    <div class="etapas-titulo">✦ Módulos do Guia — Clique para expandir</div>
+
+    <!-- ============ MÓDULO 1: TEMAS EM ALTA ============ -->
+    <div class="etapa-card" id="etapa-1">
+      <div class="etapa-header" onclick="toggleEtapa(1)">
+        <div class="etapa-numero" style="background:#FFF8E0;color:#C8920A;">📊</div>
+        <div class="etapa-info">
+          <div class="etapa-nome">Selecionar Temas em Alta e Correlacionar com a Bíblia</div>
+          <div class="etapa-desc">Descubra o que o mundo está discutindo e leve a perspectiva bíblica até essas conversas</div>
+          <div class="etapa-tags">
+            <span class="tag">Trends</span>
+            <span class="tag">Relevância cultural</span>
+            <span class="tag">Evangelismo contemporâneo</span>
+          </div>
+        </div>
+        <span class="etapa-toggle" id="toggle-1">▼</span>
+      </div>
+
+      <div class="etapa-corpo" id="corpo-1">
+        <div class="secao-prompts">
+          <div class="secao-titulo">
+            <div class="secao-icone" style="background:#FFF8E0;color:#C8920A;">🔥</div>
+            Identificar e explorar tendências
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🌐</div>
+              <div>
+                <div class="prompt-card-titulo">Encontrar temas em alta e sua conexão bíblica</div>
+                <div class="prompt-card-subtitulo">O que o mundo está falando e o que a Bíblia diz sobre isso</div>
+              </div>
+              <span class="prompt-card-badge badge-essencial">Essencial</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Liste os 10 temas mais debatidos nas redes sociais no Brasil neste momento (ansiedade, relacionamentos, propósito, dinheiro, saúde mental, família, etc.).
+
+Para cada tema:
+1. Nome do tema e por que está em alta
+2. Versículo bíblico que fala diretamente sobre o assunto (com referência)
+3. Uma pergunta poderosa que posso usar como título de post
+4. Uma frase de impacto baseada no versículo (máximo 15 palavras)
+5. Qual emoção esse tema desperta nas pessoas (medo, esperança, dúvida, etc.)
+
+Foque em temas que gerem identificação imediata e abertura para a mensagem do Evangelho.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+                <div class="prompt-dica">💡 Use este prompt toda semana para manter seu conteúdo sempre relevante e atualizado com o que as pessoas estão sentindo.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">📰</div>
+              <div>
+                <div class="prompt-card-titulo">Correlacionar notícia específica com a Bíblia</div>
+                <div class="prompt-card-subtitulo">Transforme qualquer notícia em oportunidade de evangelismo</div>
+              </div>
+              <span class="prompt-card-badge badge-evangelismo">Evangelismo</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Tenho uma notícia/situação recente que quero usar como gancho para um conteúdo cristão:
+
+Notícia/tema: [descreva o evento ou situação]
+
+Me ajude a:
+1. Identificar a questão humana universal por trás dessa notícia (medo, injustiça, esperança, etc.)
+2. Encontrar 3 passagens bíblicas que falam sobre essa questão
+3. Criar uma perspectiva cristã sobre o assunto sem soar julgamental
+4. Sugerir um ângulo de conteúdo que gere empatia antes de apresentar a fé
+5. Redigir uma introdução de post de 3 linhas que conecte a notícia à Palavra de Deus
+6. Propor uma chamada para ação (CTA) que convide à reflexão espiritual
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">📅</div>
+              <div>
+                <div class="prompt-card-titulo">Calendário cristão de conteúdo baseado em datas</div>
+                <div class="prompt-card-subtitulo">Páscoa, Natal, Dia das Mães, datas nacionais e muito mais</div>
+              </div>
+              <span class="prompt-card-badge badge-essencial">Essencial</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Crie um calendário de conteúdo cristão para o mês de [mês/ano].
+
+Para cada semana do mês, sugira:
+1. Data comemorativa ou evento relevante (nacional, cristão ou cultural)
+2. Tema bíblico correlacionado
+3. Versículo principal para o conteúdo
+4. Tipo de conteúdo sugerido (post, carrossel, Reels, Stories)
+5. Uma mensagem central em até 20 palavras
+6. Hashtags relevantes (5 principais)
+
+Inclua: datas do calendário litúrgico cristão, datas nacionais com potencial evangelístico e tendências sazonais (início de ano, férias, voltando às aulas, etc.).
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MÓDULO 2: IMAGENS ============ -->
+    <div class="etapa-card" id="etapa-2">
+      <div class="etapa-header" onclick="toggleEtapa(2)">
+        <div class="etapa-numero" style="background:#FFF0EE;color:#D4541A;">🖼️</div>
+        <div class="etapa-info">
+          <div class="etapa-nome">Criar Imagens de Qualidade para Conteúdo Cristão</div>
+          <div class="etapa-desc">Prompts para Midjourney, DALL-E, Adobe Firefly e outras IAs de imagem</div>
+          <div class="etapa-tags">
+            <span class="tag">Midjourney</span>
+            <span class="tag">DALL-E</span>
+            <span class="tag">Adobe Firefly</span>
+            <span class="tag">Stable Diffusion</span>
+          </div>
+        </div>
+        <span class="etapa-toggle" id="toggle-2">▼</span>
+      </div>
+
+      <div class="etapa-corpo" id="corpo-2">
+        <div class="secao-prompts">
+          <div class="secao-titulo">
+            <div class="secao-icone" style="background:#FFF0EE;color:#D4541A;">🎨</div>
+            Prompts para geração de imagens
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">✝️</div>
+              <div>
+                <div class="prompt-card-titulo">Imagem de fundo para post com versículo</div>
+                <div class="prompt-card-subtitulo">Cenas bíblicas e paisagens espirituais de alta qualidade</div>
+              </div>
+              <span class="prompt-card-badge badge-imagem">Imagem</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-descricao">Cole este prompt em ferramentas como Midjourney, DALL-E 3 ou Adobe Firefly:</div>
+                <div class="prompt-bloco">A breathtaking cinematic scene for a Christian inspirational post. [DESCREVA A CENA: ex: "Sunlight breaking through dark storm clouds over a calm ocean"] representing [TEMA: ex: "God's peace overcoming life's storms"]. 
+
+Style: photorealistic, golden hour lighting, dramatic rays of light from above, warm amber and gold tones, misty atmosphere, highly detailed, 8K quality, serene and majestic mood. 
+
+Composition: leave the upper third and lower third of the image as blurred/soft areas to allow text overlay. No text, no people, no religious symbols. Cinematic widescreen format, Instagram square 1:1.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+                <div class="prompt-dica">💡 Troque [DESCREVA A CENA] e [TEMA] pelo que você precisa. Exemplos: pôr do sol sobre montanhas, mar tranquilo ao amanhecer, floresta com luz dourada, campo de flores ao alvorecer.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🙏</div>
+              <div>
+                <div class="prompt-card-titulo">Figura humana em oração ou adoração</div>
+                <div class="prompt-card-subtitulo">Silhuetas e cenas de fé sem mostrar rostos identificáveis</div>
+              </div>
+              <span class="prompt-card-badge badge-imagem">Imagem</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">A powerful and emotional Christian devotional image. A [man/woman/person] silhouette [kneeling in prayer / arms raised in worship / reading the Bible] on a [hilltop / cliff edge / open field] at [sunrise / sunset / golden hour].
+
+Atmosphere: dramatic backlit scene, rays of divine light from the sky, warm gold and orange tones, sense of peace and surrender, cinematic depth of field.
+
+Style: photorealistic with painterly quality, emotional and serene, high contrast between silhouette and glowing background. 
+
+No text, no legible faces, no explicit religious symbols. Square format 1:1, suitable for Instagram.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🌅</div>
+              <div>
+                <div class="prompt-card-titulo">Série visual temática (pacote de 5 imagens)</div>
+                <div class="prompt-card-subtitulo">Crie identidade visual consistente para um tema ou série de posts</div>
+              </div>
+              <span class="prompt-card-badge badge-avancado">Avançado</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Preciso criar uma série visual consistente de 5 imagens para um tema cristão.
+
+Tema da série: [ex: "Os Frutos do Espírito" / "A Armadura de Deus" / "As Bem-Aventuranças"]
+Estética desejada: [ex: aquarela suave / fotorrealista dourado / minimalista moderno / pintura barroca]
+Paleta de cores: [ex: tons de azul e ouro / terra e âmbar / roxo e branco]
+
+Para cada uma das 5 imagens, escreva um prompt individual que:
+1. Mantenha a identidade visual consistente entre todas as imagens
+2. Represente visualmente cada aspecto do tema
+3. Seja adequado para fundo de post com texto sobreposto
+4. Use iluminação cinematográfica e composição profissional
+5. Especifique: câmera, lente, iluminação e pós-processamento sugeridos
+
+Entregue os 5 prompts prontos para uso imediato em inglês (idioma das IAs de imagem).
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+                <div class="prompt-dica">💡 Use sempre em inglês nas ferramentas de geração de imagem — os resultados são muito superiores aos prompts em português.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">📝</div>
+              <div>
+                <div class="prompt-card-titulo">Orientações para adicionar texto na imagem (Canva)</div>
+                <div class="prompt-card-subtitulo">Design profissional para posts com versículos</div>
+              </div>
+              <span class="prompt-card-badge badge-essencial">Essencial</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Sou criador de conteúdo cristão e quero criar um post profissional no Canva com a imagem que já gerei.
+
+Versículo: [cole o versículo aqui]
+Referência: [Livro capítulo:versículo — versão]
+Tema visual da imagem: [descreva a imagem]
+Público: [jovens / adultos / geral]
+
+Me oriente sobre:
+1. Hierarquia tipográfica ideal (título, versículo, referência, marca)
+2. Família de fontes que combinam com o tema cristão e são modernas
+3. Posicionamento do texto na imagem (onde colocar para não cobrir a parte mais bonita)
+4. Cores de texto que garantam leitura (baseado nas cores da imagem)
+5. Tamanho de fonte recomendado para visualização mobile
+6. Como adicionar um efeito de sombra ou fundo semitransparente para legibilidade
+7. Onde posicionar o logo "Inspire-se" de forma discreta mas visível
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MÓDULO 3: CARROSSEL ============ -->
+    <div class="etapa-card" id="etapa-3">
+      <div class="etapa-header" onclick="toggleEtapa(3)">
+        <div class="etapa-numero" style="background:#F3E8FF;color:#6B1FA0;">📱</div>
+        <div class="etapa-info">
+          <div class="etapa-nome">Criar Carrossel de Instagram sobre um Tema Bíblico</div>
+          <div class="etapa-desc">Roteiros completos e engajantes de 5 a 10 slides para o Instagram</div>
+          <div class="etapa-tags">
+            <span class="tag">Instagram</span>
+            <span class="tag">Engajamento</span>
+            <span class="tag">Slides</span>
+            <span class="tag">Salvar & Compartilhar</span>
+          </div>
+        </div>
+        <span class="etapa-toggle" id="toggle-3">▼</span>
+      </div>
+
+      <div class="etapa-corpo" id="corpo-3">
+        <div class="secao-prompts">
+          <div class="secao-titulo">
+            <div class="secao-icone" style="background:#F3E8FF;color:#6B1FA0;">📲</div>
+            Roteiros de carrossel profissional
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🎠</div>
+              <div>
+                <div class="prompt-card-titulo">Carrossel bíblico completo (7 slides)</div>
+                <div class="prompt-card-subtitulo">Estrutura profissional que gera salvamentos e compartilhamentos</div>
+              </div>
+              <span class="prompt-card-badge badge-carrossel">Carrossel</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Crie um carrossel completo de 7 slides para o Instagram sobre o tema cristão abaixo.
+
+TEMA: [ex: "Como vencer a ansiedade com a fé" / "O poder do perdão" / "Deus tem um plano para você"]
+VERSÍCULO BASE: [versículo principal do tema]
+TOM: [encorajador / reflexivo / desafiador / acolhedor]
+PÚBLICO: [jovens de 18-35 anos / adultos / geral]
+
+ESTRUTURA DE CADA SLIDE:
+📌 Slide 1 — CAPA (gancho)
+- Título impactante com no máximo 7 palavras
+- Subtítulo explicativo em 10 palavras
+- Frase de curiosidade que faz swipe: "➡️ Deslize para descobrir..."
+
+📌 Slides 2 ao 6 — CONTEÚDO
+Para cada slide, entregue:
+- Número e título do slide (ex: "2/7 — O problema que você não vê")
+- Texto principal (máximo 40 palavras, em bullet points ou frases curtas)
+- Versículo de apoio (se aplicável)
+- Elemento visual sugerido (ícone, metáfora visual, cor de fundo)
+
+📌 Slide 7 — ENCERRAMENTO + CTA
+- Mensagem final encorajadora (máximo 20 palavras)
+- Chamada para ação: comentar, salvar, compartilhar ou marcar alguém
+- Frase de identificação da página: "Inspire-se · [slogan do tema]"
+
+REGRAS DE OURO:
+- Cada slide deve funcionar sozinho como post individual
+- Use linguagem simples, sem "clichês religiosos"
+- O leitor deve querer avançar para o próximo slide
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+                <div class="prompt-dica">💡 Depois de receber o roteiro, use outro prompt para pedir o design ideal para cada slide no Canva.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">📖</div>
+              <div>
+                <div class="prompt-card-titulo">Carrossel "Versículo Explicado" (5 slides)</div>
+                <div class="prompt-card-subtitulo">Aprofundamento de um único versículo em formato didático</div>
+              </div>
+              <span class="prompt-card-badge badge-carrossel">Carrossel</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Crie um carrossel de 5 slides explicando em profundidade este versículo bíblico:
+
+VERSÍCULO: [cole o versículo completo]
+REFERÊNCIA: [Livro capítulo:versículo — versão]
+
+Estrutura dos slides:
+
+Slide 1 — CAPA: O versículo em destaque + título "O que significa realmente: '[primeiras palavras]...'"
+
+Slide 2 — CONTEXTO HISTÓRICO: Quando foi escrito, quem escreveu, para quem, situação da época. (máximo 50 palavras, linguagem simples)
+
+Slide 3 — SIGNIFICADO ORIGINAL: O que significa em grego/hebraico a palavra-chave deste versículo. Como o significado original enriquece a compreensão.
+
+Slide 4 — APLICAÇÃO PRÁTICA HOJE: 3 situações da vida moderna onde este versículo se aplica diretamente. Use exemplos cotidianos.
+
+Slide 5 — ORAÇÃO E CTA: Uma oração curta (3 linhas) baseada no versículo + pedido para salvar e compartilhar com quem precisa.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🔥</div>
+              <div>
+                <div class="prompt-card-titulo">Carrossel viral — "X sinais de que Deus está agindo"</div>
+                <div class="prompt-card-subtitulo">Formato de lista que gera identificação e compartilhamento massivo</div>
+              </div>
+              <span class="prompt-card-badge badge-viral">Viral</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Crie um carrossel no formato "X sinais de que [situação espiritual]" com alto potencial viral.
+
+TEMA ESCOLHIDO: [ex: "Deus está te preparando para algo maior" / "Você está sendo renovado" / "Uma bênção está chegando"]
+NÚMERO DE SLIDES: [7 ou 9 — números ímpares performam melhor]
+
+Para cada slide (do 2 em diante), entregue:
+- SINAL Nº [X]: Título do sinal (máximo 6 palavras, impactante)
+- Explicação do sinal (30-40 palavras, linguagem íntima e identificável)
+- Versículo que confirma esse sinal
+- Emoji visual sugerido para o slide
+
+SLIDE DE CAPA: Título no formato "X sinais de que [TEMA]" + "Você reconhece algum? 👇"
+
+SLIDE FINAL: Mensagem de encorajamento + "Marque alguém que precisa ler isso ❤️"
+
+Escreva com um tom caloroso e pessoal, como se fosse uma conversa entre amigos.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+                <div class="prompt-versiculo">📖 "Pois eu sei os planos que tenho para vocês — planos de fazê-los prosperar e não de causar dano, planos de dar-lhes esperança e um futuro." — Jeremias 29:11 (NVI)</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MÓDULO 4: RESUMOS BÍBLICOS ============ -->
+    <div class="etapa-card" id="etapa-4">
+      <div class="etapa-header" onclick="toggleEtapa(4)">
+        <div class="etapa-numero" style="background:#E8F0FF;color:#1A5FA0;">📖</div>
+        <div class="etapa-info">
+          <div class="etapa-nome">Resumos de Trechos Bíblicos</div>
+          <div class="etapa-desc">Sintetize livros, capítulos e passagens da Bíblia com precisão e clareza</div>
+          <div class="etapa-tags">
+            <span class="tag">Livros bíblicos</span>
+            <span class="tag">Parábolas</span>
+            <span class="tag">Cartas apostólicas</span>
+            <span class="tag">Profetas</span>
+          </div>
+        </div>
+        <span class="etapa-toggle" id="toggle-4">▼</span>
+      </div>
+
+      <div class="etapa-corpo" id="corpo-4">
+        <div class="secao-prompts">
+          <div class="secao-titulo">
+            <div class="secao-icone" style="background:#E8F0FF;color:#1A5FA0;">📚</div>
+            Prompts para resumo e síntese bíblica
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">📗</div>
+              <div>
+                <div class="prompt-card-titulo">Resumo completo de um livro bíblico</div>
+                <div class="prompt-card-subtitulo">Para posts, estudos e apresentações</div>
+              </div>
+              <span class="prompt-card-badge badge-essencial">Essencial</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Faça um resumo completo e acessível do livro bíblico de [nome do livro].
+
+Inclua:
+1. CONTEXTO HISTÓRICO: Autor, período, destinatários, situação histórica (5-6 linhas)
+2. PROPÓSITO DO LIVRO: Por que foi escrito e qual problema ou necessidade ele responde
+3. ESTRUTURA DO LIVRO: Divisão em partes/seções com tema de cada uma
+4. 5 VERSÍCULOS-CHAVE: Os mais importantes com explicação de por que são centrais
+5. PERSONAGENS PRINCIPAIS: Quem são, papel no livro e lição de vida de cada um
+6. MENSAGEM CENTRAL: O que Deus quer comunicar através deste livro (3 parágrafos)
+7. APLICAÇÃO PARA HOJE: 5 lições práticas para a vida cristã contemporânea
+8. CONEXÃO COM O NOVO TESTAMENTO: Como este livro aponta para Cristo (se AT)
+
+Linguagem: clara, acessível para quem está começando a ler a Bíblia.
+Versão bíblica: [NVI / ARA / ACF]
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🎭</div>
+              <div>
+                <div class="prompt-card-titulo">Explicar uma parábola de Jesus</div>
+                <div class="prompt-card-subtitulo">Com contexto, significado e aplicação moderna</div>
+              </div>
+              <span class="prompt-card-badge badge-evangelismo">Evangelismo</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Explique a parábola de [nome da parábola] de forma completa e aplicada.
+
+Referência bíblica: [Mateus/Lucas/Marcos capítulo:versículos]
+
+Entregue:
+1. O TEXTO DA PARÁBOLA: Resumo narrativo com as partes essenciais
+2. CONTEXTO: Por que Jesus contou esta história? A quem se dirigia? Qual era a provocação?
+3. ELEMENTOS SIMBÓLICOS: O que representa cada personagem, objeto ou situação na parábola
+4. MENSAGEM PARA OS OUVINTES ORIGINAIS: O que Jesus quis dizer naquele momento histórico
+5. MENSAGEM ATEMPORAL: O que esta parábola ensina para todas as épocas
+6. APLICAÇÃO PESSOAL: 3 perguntas reflexivas que o leitor pode fazer para si mesmo
+7. VERSÃO MODERNIZADA: Conte a mesma parábola em uma história ambientada no Brasil atual (2-3 parágrafos)
+8. ORAÇÃO FINAL: Uma oração curta baseada no ensinamento da parábola
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">⚡</div>
+              <div>
+                <div class="prompt-card-titulo">Micro-resumo para Stories e Reels (30 segundos)</div>
+                <div class="prompt-card-subtitulo">Conteúdo bíblico rápido para o formato vertical</div>
+              </div>
+              <span class="prompt-card-badge badge-viral">Viral</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Crie um micro-resumo bíblico para um Reels/Story de 30-60 segundos.
+
+PASSAGEM: [livro capítulo:versículos] ou [nome do tema/personagem bíblico]
+
+Formato de entrega:
+1. GANCHO (0-5 seg): Uma pergunta ou frase impactante que prende a atenção nos primeiros segundos
+2. CONTEXTO RÁPIDO (5-15 seg): O essencial da história em 2-3 frases
+3. VIRADA/REVELAÇÃO (15-25 seg): O momento mais impactante ou surpreendente
+4. APLICAÇÃO (25-45 seg): "O que isso significa para você hoje?" — máximo 2 frases
+5. CTA FINAL (45-60 seg): Frase de encerramento + pedido de ação ("Salva esse vídeo!", "Comenta Amém!", etc.)
+
+ROTEIRO COMPLETO: Escreva o texto como se fosse uma narração em voz alta (140-160 palavras no total).
+Adicione [PAUSA] onde o narrador deve fazer uma pausa dramática.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MÓDULO 5: ESTUDOS BÍBLICOS ============ -->
+    <div class="etapa-card" id="etapa-5">
+      <div class="etapa-header" onclick="toggleEtapa(5)">
+        <div class="etapa-numero" style="background:#E8F5EE;color:#1D7A50;">🔍</div>
+        <div class="etapa-info">
+          <div class="etapa-nome">Preparar Estudos Bíblicos Completos</div>
+          <div class="etapa-desc">Estudos temáticos, devocionais e expositivos para células, grupos e redes sociais</div>
+          <div class="etapa-tags">
+            <span class="tag">Célula</span>
+            <span class="tag">Grupo de jovens</span>
+            <span class="tag">Devocional</span>
+            <span class="tag">Expositivo</span>
+          </div>
+        </div>
+        <span class="etapa-toggle" id="toggle-5">▼</span>
+      </div>
+
+      <div class="etapa-corpo" id="corpo-5">
+        <div class="secao-prompts">
+          <div class="secao-titulo">
+            <div class="secao-icone" style="background:#E8F5EE;color:#1D7A50;">📝</div>
+            Prompts para preparação de estudo
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🏠</div>
+              <div>
+                <div class="prompt-card-titulo">Estudo bíblico para célula / pequeno grupo</div>
+                <div class="prompt-card-subtitulo">Completo com dinâmica, discussão e aplicação prática</div>
+              </div>
+              <span class="prompt-card-badge badge-pregador">Célula</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Prepare um estudo bíblico completo para uma célula/pequeno grupo.
+
+TEMA: [ex: "Fé que age" / "Restauração divina" / "O Espírito Santo na vida do crente"]
+PASSAGEM PRINCIPAL: [livro capítulo:versículos] (ou deixe a IA escolher a melhor)
+DURAÇÃO: [60 / 90 minutos]
+PERFIL DO GRUPO: [jovens universitários / casais / adultos / misto]
+NÚMERO DE PARTICIPANTES: [6-12 pessoas]
+
+ESTRUTURA DO ESTUDO:
+
+🔔 ABERTURA (10 min)
+- Dinâmica de quebra-gelo relacionada ao tema
+- Pergunta de aquecimento para todos responderem
+
+📖 LEITURA E CONTEXTO (15 min)
+- Passagem a ser lida (com orientação de quem lê)
+- 3 pontos de contexto histórico relevantes
+- Palavra-chave do texto e seu significado
+
+💡 DESENVOLVIMENTO (25 min)
+- 3 pontos principais da mensagem, cada um com:
+  • Explicação (5-6 linhas)
+  • Versículo de apoio
+  • Exemplo prático ou ilustração
+
+❓ PERGUNTAS DE DISCUSSÃO (15 min)
+- 4 perguntas abertas progressivas (das mais simples às mais profundas)
+
+✅ APLICAÇÃO (10 min)
+- Desafio prático para a semana
+- Versículo para memorizar
+
+🙏 ENCERRAMENTO (5 min)
+- Sugestão de oração em grupo
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">☀️</div>
+              <div>
+                <div class="prompt-card-titulo">Devocional diário — série de 7 dias</div>
+                <div class="prompt-card-subtitulo">Para publicar no Instagram, WhatsApp ou blog</div>
+              </div>
+              <span class="prompt-card-badge badge-essencial">Essencial</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Crie uma série devocional de 7 dias sobre o tema: [TEMA]
+
+Para cada dia do devocional (Dia 1 ao Dia 7), entregue:
+
+📅 DIA [X] — [TÍTULO DO DIA]
+
+VERSÍCULO DO DIA: [versículo + referência]
+
+REFLEXÃO: (150-200 palavras)
+- Comece com uma situação cotidiana que o leitor reconhece
+- Conecte ao versículo de forma natural
+- Apresente a verdade bíblica com clareza
+- Finalize com esperança e encorajamento
+
+APLICAÇÃO PRÁTICA: Uma ação concreta para fazer hoje (1-2 frases)
+
+ORAÇÃO DO DIA: Oração baseada no versículo (5-6 linhas, em primeira pessoa)
+
+PERGUNTA PARA REFLEXÃO: Uma pergunta que o leitor pode responder nos comentários
+
+---
+
+Os 7 dias devem ser progressivos (do problema à solução, ou do fundamento à aplicação).
+Tom: íntimo, caloroso, acessível — como um amigo espiritual mais experiente.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🗺️</div>
+              <div>
+                <div class="prompt-card-titulo">Estudo expositivo de um personagem bíblico</div>
+                <div class="prompt-card-subtitulo">Lições de vida e fé a partir de grandes figuras da Bíblia</div>
+              </div>
+              <span class="prompt-card-badge badge-avancado">Avançado</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Prepare um estudo expositivo completo sobre o personagem bíblico: [NOME]
+
+1. QUEM ERA: Contexto histórico, social e familiar (origem, chamado, missão)
+2. LINHA DO TEMPO: As 5 principais etapas da sua vida com referências bíblicas
+3. SUAS MAIORES FORÇAS: O que podemos aprender positivamente com este personagem
+4. SEUS PONTOS FRACOS E FALHAS: Como ele errou e o que podemos aprender com isso (sem julgamento)
+5. COMO DEUS AGIU NA SUA VIDA: 3-4 intervenções divinas específicas com referência bíblica
+6. O LEGADO: O que ficou depois de sua vida e como influencia a fé cristã
+7. PARALELOS COM JESUS CRISTO: Como este personagem prefigura ou aponta para Cristo
+8. 5 LIÇÕES ATEMPORAIS: O que sua história nos ensina hoje, com exemplos modernos
+9. ESTUDO EM GRUPO: 4 perguntas de discussão sobre a vida do personagem
+10. DESAFIO FINAL: Uma frase de ação baseada no maior ensinamento deste personagem
+
+Tom: inspirador, equilibrado (não idealizado), conectado com a realidade contemporânea.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MÓDULO 6: PREGAÇÕES ============ -->
+    <div class="etapa-card" id="etapa-6">
+      <div class="etapa-header" onclick="toggleEtapa(6)">
+        <div class="etapa-numero" style="background:#F3E8FF;color:#6B1FA0;">🎤</div>
+        <div class="etapa-info">
+          <div class="etapa-nome">Preparar Pregações e Discursos para Pregadores</div>
+          <div class="etapa-desc">Esboços, ilustrações, introduções e estruturas de sermões profissionais</div>
+          <div class="etapa-tags">
+            <span class="tag">Esboço</span>
+            <span class="tag">Sermão</span>
+            <span class="tag">Ilustrações</span>
+            <span class="tag">Culto</span>
+            <span class="tag">Conferência</span>
+          </div>
+        </div>
+        <span class="etapa-toggle" id="toggle-6">▼</span>
+      </div>
+
+      <div class="etapa-corpo" id="corpo-6">
+        <div class="secao-prompts">
+          <div class="secao-titulo">
+            <div class="secao-icone" style="background:#F3E8FF;color:#6B1FA0;">🎙️</div>
+            Prompts para pregadores
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">📋</div>
+              <div>
+                <div class="prompt-card-titulo">Esboço completo de pregação expositiva</div>
+                <div class="prompt-card-subtitulo">Estrutura profissional com 3 pontos e aplicações</div>
+              </div>
+              <span class="prompt-card-badge badge-pregador">Pregador</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Prepare um esboço completo de pregação expositiva para:
+
+TEXTO BASE: [livro capítulo:versículos — escreva o texto completo ou a referência]
+TEMA CENTRAL: [o que você quer pregar — pode deixar em branco para a IA definir]
+TEMPO DA PREGAÇÃO: [25 / 35 / 45 / 60 minutos]
+PÚBLICO: [congregação geral / jovens / líderes / casais / evangelístico para não-crentes]
+OCASIÃO: [culto regular / culto de louvor / conferência / retiro / culto evangelístico]
+
+ESTRUTURA DO ESBOÇO:
+
+📌 TÍTULO DA PREGAÇÃO: (impactante, máximo 7 palavras)
+📌 VERSÍCULO-TEMA: (o coração da mensagem)
+📌 OBJETIVO CENTRAL: O que o ouvinte deve pensar/sentir/fazer ao final
+
+INTRODUÇÃO (5 min):
+- Gancho narrativo: história, pergunta ou situação do dia a dia
+- Necessidade humana que a mensagem responde
+- Transição para o texto bíblico
+
+PONTO 1 — [TÍTULO]: (com referência bíblica)
+- Exposição do texto
+- Ilustração prática
+- Aplicação
+
+PONTO 2 — [TÍTULO]: (com referência bíblica)
+- Exposição do texto
+- Ilustração prática
+- Aplicação
+
+PONTO 3 — [TÍTULO]: (com referência bíblica)
+- Exposição do texto
+- Ilustração prática
+- Aplicação
+
+CONCLUSÃO E APELO:
+- Resumo dos 3 pontos em 2 frases cada
+- Apelo emocional/espiritual
+- Oração final ou convite (se evangelístico)
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">💡</div>
+              <div>
+                <div class="prompt-card-titulo">Gerar ilustrações e histórias para sermões</div>
+                <div class="prompt-card-subtitulo">Analogias modernas e narrativas que conectam a mensagem à vida real</div>
+              </div>
+              <span class="prompt-card-badge badge-pregador">Pregador</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Preciso de ilustrações e histórias para enriquecer minha pregação.
+
+TEMA/PONTO DA MENSAGEM: [descreva o ponto que você quer ilustrar]
+VERDADE BÍBLICA A COMUNICAR: [o que a Bíblia diz sobre isso]
+PÚBLICO: [jovens / adultos / misto]
+
+Me entregue 4 opções de ilustrações diferentes:
+
+1. HISTÓRIA COTIDIANA (2-3 parágrafos): Uma situação comum que o brasileiro médio reconhece
+2. ILUSTRAÇÃO CIENTÍFICA: Um fato da ciência, natureza ou tecnologia que ilustra a verdade bíblica
+3. HISTÓRIA CLÁSSICA: Um conto, caso histórico ou figura da história que serve de paralelo
+4. METÁFORA VISUAL: Uma imagem mental poderosa que o ouvinte não vai esquecer
+
+Para cada uma:
+- A história/ilustração em si (pronta para uso)
+- A conexão explícita com o ponto bíblico
+- Frase de transição para voltar ao texto: "Da mesma forma, a Bíblia nos diz que..."
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+                <div class="prompt-dica">💡 Dica de pregador: sempre adapte a história para sua realidade local. A IA dá a estrutura — você adiciona autenticidade.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🎯</div>
+              <div>
+                <div class="prompt-card-titulo">Introduções poderosas para capturar a atenção</div>
+                <div class="prompt-card-subtitulo">Os primeiros 60 segundos que definem o sucesso da pregação</div>
+              </div>
+              <span class="prompt-card-badge badge-avancado">Avançado</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Crie 5 opções diferentes de introdução para minha pregação.
+
+TEMA DA PREGAÇÃO: [ex: "Confiança em Deus nos momentos de crise"]
+TEXTO BÍBLICO: [referência]
+PÚBLICO: [descreva quem estará ouvindo]
+
+Para cada introdução (máximo 150 palavras cada), use um tipo diferente:
+
+1. PERGUNTA PROVOCATIVA: Começa com uma pergunta que incomoda e desperta
+2. HISTÓRIA DE SUSPENSE: Uma narrativa que termina abruptamente e prende a atenção
+3. ESTATÍSTICA CHOCANTE: Um dado real e surpreendente sobre o tema
+4. CONTRASTE: Dois cenários opostos que criam tensão
+5. DECLARAÇÃO OUSADA: Uma afirmação que vai contra o senso comum
+
+Após cada introdução, inclua:
+- Por que funciona para este público
+- Frase de transição para o texto bíblico
+- Nível de ousadia: [conservador / moderado / ousado]
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">📆</div>
+              <div>
+                <div class="prompt-card-titulo">Série de pregações (4 a 6 semanas)</div>
+                <div class="prompt-card-subtitulo">Planejamento completo de série temática para a igreja</div>
+              </div>
+              <span class="prompt-card-badge badge-avancado">Avançado</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Planeja uma série completa de pregações para [4 / 6] semanas.
+
+TEMA GERAL DA SÉRIE: [ex: "Recomeços" / "A Família segundo Deus" / "Vida no Espírito"]
+PERÍODO: [mês(es) em que será pregada]
+PERFIL DA CONGREGAÇÃO: [descreva sua igreja/grupo]
+
+Para cada semana, entregue:
+
+📅 SEMANA [X] — [SUBTÍTULO]
+- Texto bíblico principal
+- Tema específico da semana
+- Resumo em 3 linhas do que será pregado
+- Versículo memorável da semana
+- Conexão com a semana anterior e a próxima (fio condutor)
+- Sugestão de louvor que complementa a mensagem
+
+VISÃO GERAL DA SÉRIE:
+- Nome criativo para a série
+- Arte/visual sugerido para o banner
+- Meta espiritual ao final das semanas
+- Como convidar visitantes para cada semana
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MÓDULO 7: COPY & LEGENDA ============ -->
+    <div class="etapa-card" id="etapa-7">
+      <div class="etapa-header" onclick="toggleEtapa(7)">
+        <div class="etapa-numero" style="background:#FFF0EE;color:#D4541A;">📣</div>
+        <div class="etapa-info">
+          <div class="etapa-nome">Criar Legendas, Copies e Textos de Alta Conversão</div>
+          <div class="etapa-desc">Captions para Instagram, textos para WhatsApp, chamadas para Reels e Stories</div>
+          <div class="etapa-tags">
+            <span class="tag">Caption</span>
+            <span class="tag">Copywriting</span>
+            <span class="tag">WhatsApp</span>
+            <span class="tag">Stories</span>
+            <span class="tag">CTA</span>
+          </div>
+        </div>
+        <span class="etapa-toggle" id="toggle-7">▼</span>
+      </div>
+
+      <div class="etapa-corpo" id="corpo-7">
+        <div class="secao-prompts">
+          <div class="secao-titulo">
+            <div class="secao-icone" style="background:#FFF0EE;color:#D4541A;">✍️</div>
+            Prompts de escrita e copywriting cristão
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">📸</div>
+              <div>
+                <div class="prompt-card-titulo">Legenda completa para post do Instagram</div>
+                <div class="prompt-card-subtitulo">Caption que gera salvamentos, comentários e compartilhamentos</div>
+              </div>
+              <span class="prompt-card-badge badge-essencial">Essencial</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Escreva uma legenda completa para um post do Instagram da página Inspire-se.
+
+VERSÍCULO/TEMA DO POST: [cole o versículo ou descreva o tema]
+IMAGEM DO POST: [descreva brevemente o que aparece na imagem]
+OBJETIVO DO POST: [inspirar / ensinar / evangelizar / gerar compartilhamento]
+
+ESTRUTURA DA LEGENDA:
+
+LINHA 1-2 (GANCHO): Frase que para o scroll — pode ser pergunta, afirmação ou provocação (sem mencionar Deus ainda — crie curiosidade primeiro)
+
+LINHA 3 (QUEBRA): uma linha em branco para pausar
+
+DESENVOLVIMENTO (4-8 linhas): Desenvolva o tema com conexão ao versículo. Use linguagem simples, acolhedora e moderna. Evite "cristanês" (vocabulário religioso que afasta quem não é da fé).
+
+VERSÍCULO (1-2 linhas): Cole o versículo com referência entre aspas
+
+CHAMADA PARA AÇÃO (1-2 linhas): Peça comentário, marcação ou compartilhamento de forma natural
+
+HASHTAGS (bloco separado): 5 hashtags específicas + 5 amplas — adequadas ao tema
+
+TOM: [caloroso e acolhedor / poético e reflexivo / direto e encorajador]
+MÁXIMO DE CARACTERES: 2.200
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">💬</div>
+              <div>
+                <div class="prompt-card-titulo">Mensagem devocional para WhatsApp</div>
+                <div class="prompt-card-subtitulo">Texto que as pessoas vão querer repassar para os grupos</div>
+              </div>
+              <span class="prompt-card-badge badge-viral">Viral</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Escreva uma mensagem devocional para enviar no WhatsApp.
+
+TEMA: [ex: Bom dia de fé / Superando dificuldades / Gratidão / Esperança]
+VERSÍCULO BASE: [opcional — pode deixar a IA escolher]
+
+CARACTERÍSTICAS:
+- Comprimento: médio (150-200 palavras — não muito longo para WhatsApp)
+- Início com saudação calorosa
+- Uma história breve ou metáfora que ilustra o tema (2-3 linhas)
+- O versículo no meio ou no final
+- Aplicação prática em 1-2 frases
+- Encerramento encorajador com oração curta ou bênção
+- Emojis estratégicos (sem exagerar — máximo 5)
+- Uma frase convidativa para repassar: "Compartilhe com quem precisa de esperança hoje 🙏"
+
+TOM: como um amigo querido escrevendo de manhã cedo com carinho e fé.
+
+Crie também: o título da mensagem (para identificar nos grupos) e 3 hashtags.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🎬</div>
+              <div>
+                <div class="prompt-card-titulo">Roteiro narrado para Reels / TikTok (60 segundos)</div>
+                <div class="prompt-card-subtitulo">Script completo para vídeo cristão de alto engajamento</div>
+              </div>
+              <span class="prompt-card-badge badge-viral">Viral</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Escreva um roteiro completo para um Reels/TikTok cristão de 60 segundos.
+
+TEMA: [ex: "Deus não desistiu de você" / "O silêncio de Deus tem um propósito"]
+VERSÍCULO BASE: [referência bíblica]
+FORMATO: [narração em voz / texto na tela / ambos]
+
+ROTEIRO DETALHADO:
+
+[0-5 SEG] GANCHO VISUAL + NARRAÇÃO:
+(O que aparece na tela + o que é dito — deve parar o scroll imediatamente)
+
+[5-15 SEG] DESENVOLVIMENTO:
+(Aprofunde o problema/situação humana com identificação emocional)
+
+[15-30 SEG] VIRADA BÍBLICA:
+(Apresente a verdade de Deus como solução/perspectiva — cite o versículo)
+
+[30-50 SEG] APLICAÇÃO:
+(Como isso muda a perspectiva do ouvinte AGORA, hoje)
+
+[50-60 SEG] CTA FINAL:
+(Frase poderosa de encerramento + pedido de ação visual)
+
+DIREÇÃO:
+- Sugestão de música de fundo (lofi, instrumental cristão, etc.)
+- Tipo de imagem/vídeo de fundo para cada parte
+- Texto na tela para cada parte (máximo 6 palavras por tela)
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MÓDULO 8: PLANEJAMENTO ============ -->
+    <div class="etapa-card" id="etapa-8">
+      <div class="etapa-header" onclick="toggleEtapa(8)">
+        <div class="etapa-numero" style="background:#1A1218;color:#C8920A;">🗓️</div>
+        <div class="etapa-info">
+          <div class="etapa-nome">⭐ Planejamento Estratégico do Ministério Digital</div>
+          <div class="etapa-desc">Estratégia de conteúdo, crescimento de seguidores e impacto espiritual</div>
+          <div class="etapa-tags">
+            <span class="tag">Estratégia</span>
+            <span class="tag">Crescimento</span>
+            <span class="tag">Gestão</span>
+            <span class="tag">Análise</span>
+          </div>
+        </div>
+        <span class="etapa-toggle" id="toggle-8">▼</span>
+      </div>
+
+      <div class="etapa-corpo" id="corpo-8">
+        <div class="secao-prompts">
+          <div class="secao-titulo">
+            <div class="secao-icone" style="background:#FFF8E0;color:#C8920A;">🧭</div>
+            Prompts estratégicos para crescimento do ministério
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">📊</div>
+              <div>
+                <div class="prompt-card-titulo">Plano mensal de conteúdo (30 posts)</div>
+                <div class="prompt-card-subtitulo">Um mês completo de conteúdo cristão planejado e equilibrado</div>
+              </div>
+              <span class="prompt-card-badge badge-essencial">Essencial</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Crie um plano de conteúdo completo para 30 dias da página Inspire-se no Instagram.
+
+MÊS: [mês/ano]
+FREQUÊNCIA: [1 post por dia / 5x por semana]
+META DO MÊS: [crescer seguidores / aumentar engajamento / evangelizar / fortalecer a fé dos seguidores]
+
+FORMATOS DISPONÍVEIS: Post imagem, Carrossel, Reels, Stories, Lives
+
+Para cada semana (7 dias), organize:
+
+📋 SEMANA [X] — TEMA DA SEMANA: [tema bíblico unificador]
+
+| Dia | Formato | Tema | Versículo | CTA |
+|-----|---------|------|-----------|-----|
+| Seg | [formato] | [tema específico] | [ref] | [ação] |
+... (todos os 7 dias)
+
+REGRAS DE EQUILÍBRIO DO CONTEÚDO:
+- 40% conteúdo de inspiração/versículos
+- 25% conteúdo de ensino/estudo bíblico
+- 20% conteúdo relacional (perguntas, enquetes, stories)
+- 15% conteúdo evangelístico (para não-crentes)
+
+Inclua também: 3 ideias de post para datas especiais do mês e 2 sugestões de Reels virais.
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🚀</div>
+              <div>
+                <div class="prompt-card-titulo">Estratégia para crescer de 0 a 10K seguidores</div>
+                <div class="prompt-card-subtitulo">Plano de crescimento orgânico para páginas cristãs</div>
+              </div>
+              <span class="prompt-card-badge badge-avancado">Avançado</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Sou criador de conteúdo cristão e quero crescer minha página de forma orgânica.
+
+SITUAÇÃO ATUAL:
+- Nome da página: Inspire-se
+- Seguidores atuais: [número]
+- Plataforma principal: Instagram
+- Frequência atual de posts: [x vezes por semana]
+- Tipo de conteúdo que mais funciona até agora: [descreva]
+
+META: Chegar a 10.000 seguidores em [x meses] com impacto espiritual real.
+
+Me entregue um plano estratégico com:
+
+1. DIAGNÓSTICO: O que mais provavelmente está limitando o crescimento atual
+2. PILARES DE CONTEÚDO: Os 4 tipos de post que geram mais crescimento para páginas cristãs
+3. ESTRATÉGIA DE REELS: Frequência, duração ideal e temas que performam melhor
+4. HASHTAG STRATEGY: Como usar hashtags para alcançar não-seguidores
+5. ENGAJAMENTO ATIVO: Técnicas de interação genuína para aumentar o alcance
+6. COLABORAÇÕES: Como se conectar com outros ministérios e creators cristãos
+7. CONSISTÊNCIA: Como manter qualidade com até 2 horas por dia dedicadas
+8. MÉTRICAS: O que acompanhar semanalmente para saber se está no caminho certo
+9. CRONOGRAMA DE 90 DIAS: Metas progressivas mês a mês
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header" onclick="togglePrompt(this)">
+              <div class="prompt-card-icone">🔎</div>
+              <div>
+                <div class="prompt-card-titulo">Analisar e melhorar um post que não performou</div>
+                <div class="prompt-card-subtitulo">Diagnóstico e reescrita de conteúdo para melhor resultado</div>
+              </div>
+              <span class="prompt-card-badge badge-avancado">Avançado</span>
+            </div>
+            <div class="prompt-card-corpo">
+              <div class="prompt-texto-area">
+                <div class="prompt-bloco">Preciso melhorar um post que não teve o resultado esperado.
+
+POST ORIGINAL:
+[Cole aqui o texto do post / descrição da imagem / tema do carrossel]
+
+MÉTRICAS (se disponíveis):
+- Alcance: [número]
+- Curtidas: [número]
+- Comentários: [número]
+- Salvamentos: [número]
+- Shares: [número]
+
+O que eu esperava: [descreva o objetivo que não foi atingido]
+
+Me ajude a:
+1. DIAGNÓSTICO: Identifique os 3 principais motivos pelo baixo desempenho
+2. PONTOS FORTES: O que estava bom e deve ser mantido
+3. REESCRITA DO TÍTULO/GANCHO: 3 opções melhores de primeira linha
+4. MELHORIA DA LEGENDA: Versão aprimorada do texto completo
+5. AJUSTE DE CTA: Uma chamada para ação mais eficaz
+6. SUGESTÃO DE FORMATO: Talvez este conteúdo funcione melhor em outro formato?
+7. MELHOR HORÁRIO DE PUBLICAÇÃO: Para este tipo de conteúdo e público cristão
+                  <button class="btn-copiar" onclick="copiarBloco(this)">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CHECKLIST FINAL -->
+        <div class="checklist-area" style="margin-top:20px;">
+          <div class="checklist-titulo">✅ Checklist semanal do criador de conteúdo cristão</div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>Tema da semana definido e versículo central escolhido</span></div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>Imagens geradas e legendas escritas (3-5 posts)</span></div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>1 carrossel criado com roteiro completo</span></div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>1 Reels planejado (roteiro ou tema definido)</span></div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>Stories da semana planejados (pelo menos 3 dias)</span></div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>Hashtags revisadas e atualizadas</span></div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>Responder comentários e mensagens em dia</span></div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>Analisar métricas da semana anterior</span></div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>Buscar 1 nova tendência para correlacionar com a Bíblia</span></div>
+          <div class="checklist-item"><div class="check-box" onclick="marcar(this)"></div><span>Orar pelo ministério e pelo impacto do conteúdo 🙏</span></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- fim etapas-container -->
+
+  <!-- RODAPÉ -->
+  <div class="rodape">
+    <p><strong>Inspire-se</strong> — A graça de Deus é maior que qualquer pecado</p>
+    <p class="rodape-versículo">"Ide por todo o mundo e pregai o evangelho a toda criatura." — Marcos 16:15</p>
+    <p style="margin-top:16px; font-size:11px;">Este guia é uma ferramenta de apoio. A IA auxilia — mas o poder transformador vem de Deus. Use com oração e discernimento.</p>
+  </div>
+
+</div><!-- fim conteudo -->
+
+<div class="painel-prompt" id="painelPrompt" onclick="voltar()">← Voltar à capa</div>
+
+<script>
+function abrirGuia() {
+  document.getElementById('capa').style.display = 'none';
+  document.getElementById('conteudo').classList.add('ativo');
+  document.getElementById('painelPrompt').classList.add('visivel');
+  window.scrollTo(0, 0);
+}
+
+function voltar() {
+  document.getElementById('capa').style.display = 'flex';
+  document.getElementById('conteudo').classList.remove('ativo');
+  document.getElementById('painelPrompt').classList.remove('visivel');
+  window.scrollTo(0, 0);
+}
+
+function toggleEtapa(n) {
+  const corpo = document.getElementById('corpo-' + n);
+  const toggle = document.getElementById('toggle-' + n);
+  if (!corpo) return;
+  const aberto = corpo.classList.contains('aberto');
+  corpo.classList.toggle('aberto', !aberto);
+  toggle.classList.toggle('aberto', !aberto);
+}
+
+function togglePrompt(header) {
+  const corpo = header.nextElementSibling;
+  const aberto = corpo.classList.contains('aberto');
+  corpo.classList.toggle('aberto', !aberto);
+}
+
+function irParaEtapa(n) {
+  const el = document.getElementById('etapa-' + n);
+  if (el) {
+    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  }
+  if (n > 0) {
+    const corpo = document.getElementById('corpo-' + n);
+    const toggle = document.getElementById('toggle-' + n);
+    if (corpo && !corpo.classList.contains('aberto')) {
+      corpo.classList.add('aberto');
+      if (toggle) toggle.classList.add('aberto');
+    }
+  }
+  document.querySelectorAll('.nav-btn').forEach((b, i) => {
+    b.classList.toggle('ativo', i === n);
+  });
+}
+
+function copiarBloco(btn) {
+  const bloco = btn.closest('.prompt-bloco, .prompt-codigo');
+  const clone = bloco.cloneNode(true);
+  const btnClone = clone.querySelector('.btn-copiar');
+  if (btnClone) btnClone.remove();
+  const texto = clone.innerText.trim();
+  navigator.clipboard.writeText(texto).then(() => {
+    btn.textContent = '✓ Copiado!';
+    btn.style.background = '#E8F5EE';
+    btn.style.color = '#1D7A50';
+    setTimeout(() => {
+      btn.textContent = 'Copiar';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 2200);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = texto;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ Copiado!';
+    setTimeout(() => btn.textContent = 'Copiar', 2200);
+  });
+}
+
+function marcar(el) {
+  el.classList.toggle('marcado');
+  el.textContent = el.classList.contains('marcado') ? '✓' : '';
+}
+</script>
+</body>
+</html>
